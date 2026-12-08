@@ -1,6 +1,7 @@
 const main = document.querySelector('main');
 const swipe = document.querySelector('.swipe');
 const match = document.querySelector('.match');
+const deck = [...swipe.querySelectorAll('.card')].map(card => card.cloneNode(true));
 let drag;
 
 const set = (el, props) => Object.entries(props).forEach(([key, value]) => el.style.setProperty(`--${key}`, value));
@@ -12,6 +13,7 @@ const stack = () => {
         set(card, { i });
         card.classList.toggle('top', !i);
     });
+    main.classList.toggle('done', !current());
 };
 
 const open = img => {
@@ -69,6 +71,11 @@ swipe.addEventListener('pointercancel', release);
 
 document.querySelector('.pass').onclick = () => current() && fly(current(), -1);
 document.querySelector('.smash').onclick = () => current() && fly(current(), 1);
+
+document.querySelector('.empty button').onclick = () => {
+    swipe.prepend(...deck.map(card => card.cloneNode(true)));
+    stack();
+};
 
 addEventListener('keydown', e => {
     const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];

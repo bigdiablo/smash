@@ -124,7 +124,8 @@ main::before {
     flex: 1;
 }
 
-.card {
+.card,
+.empty {
     grid-area: 1 / 1;
 }
 
@@ -355,6 +356,70 @@ main::before {
     --f: clamp(0, var(--x) / 120, 1);
 }
 
+.done .actions {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 24px;
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    visibility: hidden;
+}
+
+.done .empty {
+    visibility: visible;
+    animation: rise .6s .3s backwards;
+}
+
+.radar {
+    position: relative;
+    isolation: isolate;
+    margin-bottom: 40px;
+}
+
+.radar img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+}
+
+.radar::before,
+.radar::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    animation: radar 2.4s ease-out infinite;
+}
+
+.radar::after {
+    animation-delay: 1.2s;
+}
+
+.empty h2 {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+}
+
+.empty p {
+    max-width: 280px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--color-gray-light);
+    text-wrap: balance;
+}
+
 .primary,
 .ghost {
     display: flex;
@@ -533,6 +598,17 @@ main::before {
 @keyframes fade {
     from {
         opacity: 0;
+    }
+}
+
+@keyframes radar {
+    from {
+        opacity: .4;
+    }
+
+    to {
+        opacity: 0;
+        scale: 3;
     }
 }
 
