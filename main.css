@@ -90,6 +90,25 @@ footer {
     max-width: 425px;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+}
+
+.logo {
+    fill: var(--color-primary);
+    stroke: none;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 main {
     --x: 0;
     --p: 0;
