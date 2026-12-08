@@ -124,7 +124,7 @@ main {
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    padding: 0 16px 20px;
+    padding: 0 16px 24px;
 }
 
 main::before {
@@ -169,14 +169,15 @@ main::before {
     padding: 16px 16px calc(var(--b) + 48px);
     border-radius: 16px;
     overflow: hidden;
-    background-color: var(--color-gray-dark);
+    background-color: color-mix(in srgb, var(--color-gray-dark), var(--color-light) calc(var(--d) * 10%));
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .5);
     transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)) rotate(calc(var(--x) * var(--r) * .05deg));
-    translate: 0 calc(var(--d) * (2.5% + 10px));
+    translate: 0 calc(var(--d) * (2.5% + 12px));
     scale: calc(1 - var(--d) * .05);
     opacity: calc(3 - var(--d));
     cursor: grab;
     touch-action: none;
-    transition: transform .6s var(--spring), translate .5s var(--ease), scale .5s var(--ease), opacity .5s var(--ease);
+    transition: transform .6s var(--spring), translate .5s var(--ease), scale .5s var(--ease), opacity .5s var(--ease), background-color .5s var(--ease);
     animation: deal .9s calc(var(--i) * .08s) var(--ease) backwards;
 }
 
@@ -341,7 +342,7 @@ main::before {
     z-index: 1;
     left: 0;
     right: 0;
-    bottom: 36px;
+    bottom: 40px;
     display: flex;
     justify-content: center;
     gap: 32px;
