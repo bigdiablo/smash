@@ -355,11 +355,248 @@ main::before {
     --f: clamp(0, var(--x) / 120, 1);
 }
 
+.primary,
+.ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+}
+
+.primary {
+    background-color: var(--color-primary);
+    color: var(--color-gray-dark);
+}
+
+.primary i {
+    margin: 0 2px;
+    font-style: normal;
+    transform: skewX(-10deg) scaleY(.985);
+}
+
+.ghost {
+    border: 2px solid var(--color-white-10);
+    background-color: var(--color-white-10);
+}
+
+.match {
+    width: 100%;
+    max-width: 425px;
+    height: 100%;
+    max-height: none;
+    margin: auto;
+    padding: 32px 16px;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    text-align: center;
+    overflow: visible;
+}
+
+.match[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.match::backdrop {
+    background-color: rgba(0, 0, 0, .9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: fade .3s;
+}
+
+.match::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(50% - 300px);
+    left: calc(50% - 300px);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(closest-side, var(--color-secondary), transparent);
+    animation: pulse 1.6s .5s ease-in-out infinite alternate backwards;
+}
+
+.duo {
+    position: relative;
+    display: flex;
+    margin-bottom: 16px;
+    animation: shake .4s .45s;
+}
+
+.duo img {
+    --s: -1;
+    width: 120px;
+    height: 120px;
+    border: 4px solid #000;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: fly .45s cubic-bezier(.6, 0, .8, 1.2) backwards;
+}
+
+.duo img:last-child {
+    --s: 1;
+    margin-left: -16px;
+}
+
+.duo svg {
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - 28px);
+    left: calc(50% - 28px);
+    width: 56px;
+    height: 56px;
+    padding: 14px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-gray-dark);
+    overflow: visible;
+    animation: pop .5s .45s cubic-bezier(.3, 2, .5, 1) backwards;
+}
+
+.duo::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 60px);
+    left: calc(50% - 60px);
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    opacity: 0;
+    animation: ring .7s .45s ease-out;
+}
+
+.match h2 {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+    animation: slam .5s .55s cubic-bezier(.3, 1.4, .5, 1) backwards;
+}
+
+.match em {
+    display: inline-block;
+    font-style: normal;
+    color: var(--color-primary);
+    transform: skewX(-10deg);
+}
+
+.match p {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--color-gray-light);
+    animation: rise .5s .8s backwards;
+}
+
+.match b {
+    font-weight: 700;
+    color: var(--color-light);
+}
+
+.match form {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 16px;
+    animation: rise .5s .9s backwards;
+}
+
 @keyframes deal {
     from {
         opacity: 0;
         translate: 0 50%;
         rotate: -6deg;
         scale: .9;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    from {
+        opacity: .15;
+        scale: .6;
+    }
+
+    to {
+        opacity: .45;
+        scale: 1.1;
+    }
+}
+
+@keyframes fly {
+    from {
+        opacity: 0;
+        translate: calc(var(--s) * 300px) 0;
+        rotate: calc(var(--s) * 60deg);
+    }
+}
+
+@keyframes pop {
+    from {
+        scale: 0;
+        rotate: -90deg;
+    }
+}
+
+@keyframes ring {
+    from {
+        opacity: 1;
+        scale: .4;
+    }
+
+    to {
+        opacity: 0;
+        scale: 2.5;
+    }
+}
+
+@keyframes shake {
+    20% {
+        translate: -8px 4px;
+    }
+
+    40% {
+        translate: 6px -4px;
+    }
+
+    60% {
+        translate: -4px 2px;
+    }
+
+    80% {
+        translate: 2px -1px;
+    }
+}
+
+@keyframes slam {
+    from {
+        opacity: 0;
+        scale: 3;
+        filter: blur(8px);
     }
 }

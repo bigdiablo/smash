@@ -1,5 +1,6 @@
 const main = document.querySelector('main');
 const swipe = document.querySelector('.swipe');
+const match = document.querySelector('.match');
 let drag;
 
 const set = (el, props) => Object.entries(props).forEach(([key, value]) => el.style.setProperty(`--${key}`, value));
@@ -13,6 +14,12 @@ const stack = () => {
     });
 };
 
+const open = img => {
+    match.querySelector('img:last-child').src = img.src;
+    match.querySelector('b').textContent = img.alt;
+    match.showModal();
+};
+
 const fly = (card, dir, y = -40, v = 0) => {
     const x = dir * (innerWidth / 2 + 500);
     const from = parseFloat(card.style.getPropertyValue('--x')) || 0;
@@ -23,6 +30,7 @@ const fly = (card, dir, y = -40, v = 0) => {
     stack();
     setTimeout(() => set(main, { x: 0 }), 300);
     setTimeout(() => card.remove(), time);
+    if (dir > 0 && 'match' in card.dataset) setTimeout(() => open(card.querySelector('img')), time);
 };
 
 const release = e => {
@@ -64,7 +72,7 @@ document.querySelector('.smash').onclick = () => current() && fly(current(), 1);
 
 addEventListener('keydown', e => {
     const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (dir && current()) fly(current(), dir);
+    if (dir && current() && !match.open) fly(current(), dir);
 });
 
 stack();
